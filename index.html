@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Joshua P. Mendigoria | Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            Hire A <span class="highlight">Programmer</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" class="mobile-link">Home</a></li>
+            <li><a href="#about" class="mobile-link">About</a></li>
+            <li><a href="#projects" class="mobile-link">Projects</a></li>
+            <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-intro reveal-text">Hello, I'm</h2>
+                <h1 class="hero-title glitch" data-text="Christian Joshua P. Mendigoria">Christian Joshua P. Mendigoria</h1>
+                <div class="skills-wrapper">
+                    <div class="skill-slider">
+                        <div class="skill-slide">Website Development</div>
+                        <div class="skill-slide">Desktop Application Development</div>
+                        <div class="skill-slide">Mobile Development</div>
+                        <div class="skill-slide">Full-Stack Development</div>
+                        <div class="skill-slide">IoT Development</div>
+                        <div class="skill-slide">Cybersecurity Expert</div>
+                    </div>
+                </div>
+                <p>Your Friendly Neighborhood Programmer</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="portfolio-btn primary-btn">View My Work</a>
+                    <a href="#contact" class="portfolio-btn secondary-btn">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="Profile.png" alt="Christian Joshua P. Mendigoria" class="profile-image">
+                <div class="orbit">
+                    <div class="satellite s1"><i class="fas fa-microchip"></i></div>
+                    <div class="satellite s2"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="satellite s3"><i class="fas fa-laptop-code"></i></div>
+                    <div class="satellite s4"><i class="fas fa-robot"></i></div>
+                    <div class="satellite s5"><i class="fas fa-network-wired"></i></div>
+                    <div class="satellite s6"><i class="fas fa-code"></i></div>
+                    <div class="satellite s7"><i class="fas fa-lock"></i></div>
+                    <div class="satellite s8"><i class="fas fa-user-secret"></i></div>
+                    <div class="satellite s9"><i class="fas fa-terminal"></i></div>
+                    <div class="satellite s10"><i class="fas fa-bug"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <div class="arrow">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="projects-bg">
+            <div class="c1"></div>
+            <div class="c2"></div>
+            <div class="c3"></div>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+                <p class="section-subtitle">
+                    Explore my latest work and creative solutions. Each project represents innovation and technical excellence.
+                </p>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Projects</button>
+                <button class="filter-tab" data-filter="web">Web Apps</button>
+                <button class="filter-tab" data-filter="desktop">Desktop App</button>
+                <button class="filter-tab" data-filter="mobile">Mobile App</button>
+                <button class="filter-tab" data-filter="computer-vision">Computer Vision</button>
+                <button class="filter-tab" data-filter="augmented-reality">Augmented Reality</button>
+                <button class="filter-tab" data-filter="iot-projects">IoT Projects</button>
+            </div>
+
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="projectSearch" class="search-input" placeholder="Search projects...">
+                    <button class="search-btn" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="projects-wrapper">
+                <div class="projects-grid">
+                    <!-- Projects generated dynamically by JavaScript -->
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display:none;">
+                    <i class="fas fa-search"></i>
+                    <p>No projects found matching your search.</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container" id="paginationContainer">
+                    <button class="pagination-btn" id="prevBtn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="pagination-numbers" id="paginationNumbers"></div>
+                    <button class="pagination-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="pagination-info" id="paginationInfo"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=800&fit=crop" alt="Professional developer workspace" class="about-portrait">
+                    <div class="tech-bubble t1"><i class="fab fa-react"></i></div>
+                    <div class="tech-bubble t2"><i class="fab fa-node-js"></i></div>
+                    <div class="tech-bubble t3"><i class="fab fa-python"></i></div>
+                    <div class="tech-bubble t4"><i class="fas fa-microchip"></i></div>
+                    <div class="tech-bubble t5"><i class="fas fa-shield-alt"></i></div>
+                </div>
+
+                <div class="about-content">
+                    <h2 class="about-title">About <span class="highlight">Me</span></h2>
+                    <p class="about-text">
+                        I'm a passionate developer with expertise in IoT, cybersecurity, and full-stack development.
+                        My journey spans from creating secure web applications to designing intelligent IoT systems
+                        that bridge the physical and digital worlds.
+                    </p>
+                    <p class="about-text">
+                        With a strong background in both hardware and software, I specialize in creating comprehensive
+                        solutions that are secure, scalable, and user-friendly. My approach combines technical excellence
+                        with creative problem-solving.
+                    </p>
+
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-title">Full-Stack Development</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="92"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-title">IoT &amp; Embedded Systems</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-title">Cybersecurity</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-title">Mobile Development</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="80"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-buttons">
+                        <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+                        <a href="#" class="btn btn-outline">Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="circuit-background"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+                <p class="section-subtitle">
+                    Have a project in mind? Let's discuss how we can bring your ideas to life.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                        <div class="error-message" id="name-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+                        <div class="error-message" id="subject-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell me about your project..." required></textarea>
+                        <div class="error-message" id="message-error"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                        <span id="btn-text">Send Message</span>
+                        <span id="btn-loading" class="btn-loading hidden">
+                            <svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">
+                                <circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="5"></circle>
+                            </svg>
+                            Sending...
+                        </span>
+                    </button>
+                </form>
+
+                <div class="contact-info">
+                    <h3 class="contact-info-title">Let's Connect</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:christian.mendigoria@example.com">christian.mendigoria@example.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <a href="tel:+1234567890">+1 (234) 567-890</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Philippines</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h4>Follow Me</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Christian Joshua P. <span class="highlight">Mendigoria</span>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Christian Joshua P. Mendigoria. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- Dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert" aria-live="polite">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-message"></div>
+        </div>
+        <button class="toast-close" aria-label="Close notification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
